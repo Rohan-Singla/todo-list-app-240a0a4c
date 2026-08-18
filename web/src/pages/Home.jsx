@@ -1,46 +1,48 @@
-/**
- * Example page — copy this shape when adding pages.
- */
-import { useEffect, useState } from 'react'
-import { api } from '../api.js'
-
 export const route = '/'
 export const title = 'Home'
 
 export default function Home() {
-  const [modules, setModules] = useState([])
-
-  useEffect(() => {
-    api('/api/_routes')
-      .then(setModules)
-      .catch(() => setModules([]))
-  }, [])
-
-  const endpoints = modules.flatMap((m) => m.endpoints.map((e) => ({ ...e, source: m.source })))
-
   return (
     <div className="stack">
-      <h1>Your app is running</h1>
-      <p className="muted">
-        Agents add API routes to <code>server/routes/</code> and pages to{' '}
-        <code>web/src/pages/</code>. Both are auto-discovered, so nothing shared gets edited.
-      </p>
+      <section style={{ padding: '40px 0 8px' }}>
+        <h1>Welcome</h1>
+        <p className="muted" style={{ maxWidth: 560, fontSize: 17 }}>
+          A simple todo list that helps you stay on top of what matters. Add tasks,
+          check them off, and clear them away — no sign-up needed.
+        </p>
+        <a
+          href="#/todos"
+          style={{
+            display: 'inline-block',
+            marginTop: 20,
+            padding: '10px 18px',
+            borderRadius: 7,
+            background: 'var(--accent)',
+            color: '#06101f',
+            fontWeight: 600,
+            textDecoration: 'none',
+          }}
+        >
+          Open the todo list
+        </a>
+      </section>
 
       <section>
-        <h2>Live API endpoints</h2>
-        {endpoints.length === 0 ? (
-          <p className="muted">No endpoints yet.</p>
-        ) : (
-          <ul className="routes">
-            {endpoints.map((e) => (
-              <li key={e.method + e.path}>
-                <span className="method">{e.method}</span>
-                <code>{e.path}</code>
-                <span className="muted">{e.source}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+        <h2>Everything you need</h2>
+        <div className="grid">
+          <div className="card">
+            <h3>Add tasks</h3>
+            <p className="muted">Capture a task in seconds and keep moving.</p>
+          </div>
+          <div className="card">
+            <h3>Check them off</h3>
+            <p className="muted">Mark tasks complete as you finish them.</p>
+          </div>
+          <div className="card">
+            <h3>Clear the clutter</h3>
+            <p className="muted">Delete tasks you no longer need.</p>
+          </div>
+        </div>
       </section>
     </div>
   )
